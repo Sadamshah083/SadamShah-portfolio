@@ -1,8 +1,20 @@
 /* ==========================================================
    Sadam Shah — portfolio
    Editorial layout · warm paper + ink · one accent colour
-   Mobile-first
+   Mobile-first · fonts are self-hosted (see /fonts)
    ========================================================== */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+/* metric-matched fallbacks so text doesn't jump when the web fonts arrive */
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:'Serif Fallback';src:local('Times New Roman');size-adjust:90%;ascent-override:105%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:'Mono Fallback';src:local('Courier New');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
+
 :root{
   --paper:#f3f0e8;
   --paper-2:#ebe7dc;
@@ -15,9 +27,9 @@
   --accent-d:#8f3109;
   --dark:#17160f;
   --on-dark:#f3f0e8;
-  --serif:'Instrument Serif','Iowan Old Style','Georgia',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --serif:'Instrument Serif','Serif Fallback','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Inter Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'IBM Plex Mono','Mono Fallback',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
   --gutter:20px;
   --max:1240px;
   --hdr:64px;
@@ -28,7 +40,9 @@ body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);ba
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
-button{font:inherit;color:inherit;cursor:pointer}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+b,strong{font-weight:600}
 ::selection{background:var(--ink);color:var(--paper)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
